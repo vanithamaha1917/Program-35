@@ -1,0 +1,22 @@
+class Solution:
+    def evenlyDivides(self, n):
+        # Store original n to check divisibility
+        original_n = n
+        count = 0
+        
+        # We work on a copy of n to extract digits
+        temp = n
+        
+        while temp > 0:
+            # Get the last digit
+            digit = temp % 10
+            
+            # 1. Check if digit is not zero
+            # 2. Check if it divides the original number evenly
+            if digit != 0 and original_n % digit == 0:
+                count += 1
+            
+            # Remove the last digit
+            temp //= 10
+            
+        return count
